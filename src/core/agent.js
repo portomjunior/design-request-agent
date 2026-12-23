@@ -47,7 +47,8 @@ export function createAgent({ chat, tasks, llm, config, clock = () => new Date()
     });
     const ready = move({ ...req, check: result, priority, cardId: card.id, cardUrl: card.url }, "ready", now());
     await chat.send(req.requester, `Your request "${req.brief.title}" is in the queue as ${priority.level}. Track it here: ${card.url ?? card.id}`);
-    await chat.send(teamChannel, `New ${priority.level} request from ${req.requester}: "${req.brief.title}" (${priority.reasons.join(", ")})`);
+    const who = chat.mention ? chat.mention(req.requester) : req.requester;
+    await chat.send(teamChannel, `New ${priority.level} request from ${who}: "${req.brief.title}" (${priority.reasons.join(", ")})${card.url ? ` ${card.url}` : ""}`);
     return ready;
   }
 

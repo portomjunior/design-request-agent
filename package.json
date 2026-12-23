@@ -1,6 +1,6 @@
 {
   "name": "design-request-agent",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Open-source AI agent that checks design briefs, prioritizes requests and measures the impact of small design teams. Works with your own chat and task tools.",
   "type": "module",
   "main": "src/index.js",
@@ -15,7 +15,8 @@
     "mcp:tools": "node scripts/mcp-tools.js",
     "test": "node --test",
     "template": "node scripts/template.js",
-    "build": "node scripts/build-form.js"
+    "build": "node scripts/build-form.js",
+    "slack": "node src/slack-app.js"
   },
   "keywords": [
     "ai-agent",
@@ -30,11 +31,13 @@
     "model-context-protocol",
     "notion",
     "slack",
+    "slack-bot",
     "trello"
   ],
   "author": "Marcelo Porto Jr (https://marcelo-porto.vercel.app)",
   "license": "MIT",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.3"
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@slack/bolt": "^5.2.1"
   }
 }

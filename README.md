@@ -1,6 +1,6 @@
 # design-request-agent
 
-**An open-source AI agent that checks design briefs, prioritizes requests and makes the work of small design teams visible.** It works with any chat or task tool.
+**An open-source AI agent that checks design briefs, prioritizes requests and makes the work of small design teams visible.** It runs in Slack today, and plugs into any task tool with an MCP server.
 
 Built for small design teams, solo designers and design founders: the people who get requests from everywhere and struggle to show leadership how much they deliver.
 
@@ -125,6 +125,36 @@ Some briefs are long to type. With the **design-brief** Claude skill, the reques
 
 The skill carries your `config/brief.config.json`. After you change types or questions, run `npm run build` to update the skill and the form together.
 
+## Run it in Slack
+
+Everyone asks design with **`/design`**, in a native Slack form: pick the type, answer only its questions. Slack shows what is missing under each field, so **an incomplete brief cannot be sent**. The requester gets a DM with the priority and the card link, and the design team gets the request in its channel.
+
+| Command | Who | What it does |
+|---|---|---|
+| `/design` | everyone | opens the request form |
+| `/design list` | everyone | shows open requests |
+| `/design report` | everyone | requests, delivery rate, median time to done, briefs stopped |
+| `/design status REQ-1 in_progress` | design team | moves a request; the requester is told (`ready`, `in_progress`, `in_review`, `done`) |
+
+The design team can also use it for its own work, so every task is tracked and counted in the report.
+
+**Setup in about 5 minutes.** Socket Mode: no public URL or server to open.
+
+1. Go to [api.slack.com/apps](https://api.slack.com/apps) → **Create New App** → **From a manifest**, pick your workspace and paste [`slack/manifest.yml`](slack/manifest.yml).
+2. **Install to Workspace**, then copy the **Bot User OAuth Token** (`xoxb-...`).
+3. In **Basic Information → App-Level Tokens**, create a token with the `connections:write` scope and copy it (`xapp-...`).
+4. Invite the bot to the design team's channel (`/invite @Design Requests`) and copy the channel id (starts with `C`).
+5. Copy `.env.example` to `.env`, fill in the Slack lines, then:
+
+```bash
+npm install
+npm run slack
+```
+
+To send cards to your task tool, set `TASKS_RECIPE` in `.env` (for example `recipes/tasks/linear.json`). Without it, cards are kept in memory.
+
+**Good to know:** requests are kept in memory while the app runs, so a restart starts a new count. Saving them to a file or a database is next on the roadmap.
+
 ## How it works: tool-agnostic by design
 
 The core holds the method and never talks to a tool directly. Tools plug in through three small contracts:
@@ -132,7 +162,7 @@ The core holds the method and never talks to a tool directly. Tools plug in thro
 ```
                   ┌──────────────────────────────┐
   chat adapter ──▶│            core              │──▶ task adapter
-  Slack, Teams,   │  brief check  ·  priority    │    any tool with an MCP server:
+  Slack (ready)   │  brief check  ·  priority    │    any tool with an MCP server:
   Google Chat     │  workflow     ·  metrics     │    Linear, Asana, Jira, Notion, Trello
                   └──────────────┬───────────────┘
                                  │
@@ -142,7 +172,7 @@ The core holds the method and never talks to a tool directly. Tools plug in thro
 
 | Contract | Methods | Examples |
 |---|---|---|
-| `chat` | `send(to, text)` | Slack, Microsoft Teams, Google Chat |
+| `chat` | `send(to, text)` | Slack (included), Microsoft Teams, Telegram, Google Chat |
 | `tasks` | `createCard(card)`, `setStatus(id, status)` | Linear, Asana, Jira, Notion, Trello |
 | `llm` | `reviewBrief(brief)` returns extra questions | Claude, or any model |
 
@@ -207,7 +237,9 @@ console.log(agent.metrics());
 - [x] Claude skill: write the brief by conversation
 - [x] MCP task connector with recipes (Linear, Asana, Jira, Notion, Trello)
 - [ ] Test the recipes on the real servers
-- [ ] Chat connector (Slack first, then Teams), with a request form per type
+- [x] Slack connector: `/design` form per type, inline checks, status and report commands
+- [ ] Save requests to a file or database, so a restart keeps the history
+- [ ] More chat connectors: Microsoft Teams, Telegram, WhatsApp Business
 - [ ] Claude adapter: AI review of the brief
 - [ ] Weekly shiplog: every Friday, a summary of what design shipped, posted to the team channel with the week's numbers
 - [ ] Deploy guide (Docker, Railway, Render)
