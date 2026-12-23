@@ -276,7 +276,7 @@
       ]
     },
     "screen": {
-      "label": "Product screen or flow",
+      "label": "Product screen (UI)",
       "fields": [
         {
           "key": "platform",
@@ -307,6 +307,107 @@
           "label": "Constraints",
           "question": "Any technical, legal or data limits the designer must know? Write \"none\" if there are none.",
           "minWords": 1
+        }
+      ]
+    },
+    "ux-flow": {
+      "label": "UX flow or user journey",
+      "fields": [
+        {
+          "key": "platform",
+          "label": "Platform",
+          "question": "Which platform: iOS, Android, web or all?",
+          "type": "choice",
+          "options": [
+            "iOS",
+            "Android",
+            "web",
+            "all"
+          ]
+        },
+        {
+          "key": "startEnd",
+          "label": "Start and end",
+          "question": "Where does the user start, and where should they end up?",
+          "minWords": 6
+        },
+        {
+          "key": "userStory",
+          "label": "Steps today",
+          "question": "Describe the steps as they are today, or write \"new flow\" if it does not exist yet.",
+          "minWords": 2
+        },
+        {
+          "key": "edgeCases",
+          "label": "Edge cases",
+          "question": "What can go wrong: errors, empty states, missing permissions, slow network? Write \"to explore\" if the designer should map them.",
+          "minWords": 2
+        },
+        {
+          "key": "dataRules",
+          "label": "Business and data rules",
+          "question": "Which rules must the flow respect (limits, KYC, legal, roles)? Write \"none\" if there are none.",
+          "minWords": 1
+        },
+        {
+          "key": "currentState",
+          "label": "Current version",
+          "question": "Link the current flow, screens, analytics or ticket, or write \"new\".",
+          "minWords": 1
+        }
+      ]
+    },
+    "new-product": {
+      "label": "New product or feature concept",
+      "fields": [
+        {
+          "key": "problem",
+          "label": "Problem and evidence",
+          "question": "Which user problem should we solve, and what proves it: research, data, support tickets, sales feedback?",
+          "minWords": 8
+        },
+        {
+          "key": "targetUsers",
+          "label": "Target users",
+          "question": "Who exactly is it for? Describe the main user and their situation.",
+          "minWords": 4
+        },
+        {
+          "key": "hypothesis",
+          "label": "Hypothesis",
+          "question": "What do we believe will happen, and how will we test it?",
+          "minWords": 8
+        },
+        {
+          "key": "scope",
+          "label": "Scope",
+          "question": "What is in the first version, and what is explicitly out?",
+          "minWords": 6
+        },
+        {
+          "key": "stakeholders",
+          "label": "Decision makers",
+          "question": "Who decides and who must be involved: product, tech, business, legal?",
+          "minWords": 2
+        },
+        {
+          "key": "expectedOutput",
+          "label": "Expected output",
+          "question": "What do you expect from design: discovery workshop, concept, clickable prototype or full design?",
+          "type": "choice",
+          "options": [
+            "discovery workshop",
+            "concept",
+            "clickable prototype",
+            "full design"
+          ]
+        },
+        {
+          "key": "research",
+          "label": "Existing research",
+          "question": "Link existing research, competitor analysis or data, or write \"none yet\".",
+          "minWords": 2,
+          "optional": true
         }
       ]
     },

@@ -44,7 +44,7 @@ test("answering the questions creates a prioritized card and tells the team", as
   assert.equal(done.priority.level, "P1");
   const card = tasks.cards.get(done.cardId);
   assert.equal(card.title, "[P1] New onboarding screen");
-  assert.match(card.description, /Type: Product screen or flow/);
+  assert.match(card.description, /Type: Product screen \(UI\)/);
   assert.match(card.description, /Platform: iOS/);
   assert.deepEqual(card.labels, ["screen", "customers"]);
   assert.ok(chat.messages.some((m) => m.to === "#design-requests" && m.text.includes("P1")));

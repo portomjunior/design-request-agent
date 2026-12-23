@@ -1,0 +1,16 @@
+{
+  "type": "new-product",
+  "title": "Kids savings concept",
+  "goal": "Explore a savings product for parents to open a new customer segment.",
+  "audience": "parents with children under 12",
+  "deadline": "2027-04-15",
+  "references": "https://docs.example.com/market-research-kids",
+  "impact": "revenue",
+  "problem": "Parents tell support they want to save for their children, and 18% of savings sign-ups mention a child in the goal name.",
+  "targetUsers": "parents aged 30 to 45 who already use the app",
+  "hypothesis": "If parents can open a separate goal for each child, savings deposits per user will grow, and we test it with a clickable prototype in 5 interviews.",
+  "scope": "In: one goal per child and parent-only access. Out: a child app and cards for kids.",
+  "stakeholders": "product lead, CTO and legal",
+  "expectedOutput": "clickable prototype",
+  "research": "https://docs.example.com/support-insights"
+}

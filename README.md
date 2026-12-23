@@ -74,7 +74,7 @@ npm run demo:mcp
 
 ## Request types
 
-Anyone in the company can ask: marketing for a video or a LinkedIn post, sales for a one-pager, the CEO for a board deck. Each type asks for its own details, on top of the common fields: title, business goal, audience, deadline, and references or files to use.
+Anyone in the company can ask: marketing for a video or a LinkedIn post, sales for a one-pager, the CEO for a board deck, product for a new flow or a new product concept. Each type asks for its own details, on top of the common fields: title, business goal, audience, deadline, and references or files to use.
 
 | Type | Extra details asked |
 |---|---|
@@ -83,7 +83,9 @@ Anyone in the company can ask: marketing for a video or a LinkedIn post, sales f
 | `deck` · Presentation deck | occasion, 3 key messages, length, final copy and data, presenter, tool (Slides, PowerPoint, Keynote, Figma) |
 | `one-pager` · One-pager | print or PDF, key messages, final copy, call to action |
 | `image` · Image or banner | where it is used, size, text on the image, files to deliver |
-| `screen` · Product screen or flow | platform, user story, current version, constraints |
+| `screen` · Product screen (UI) | platform, user story, current version, constraints |
+| `ux-flow` · UX flow or user journey | platform, start and end, steps today, edge cases, business and data rules, current version |
+| `new-product` · New product or feature concept | problem and evidence, target users, hypothesis, scope, decision makers, expected output (workshop, concept, prototype, full design) |
 | `landing-page` · Landing page | main action, final copy, traffic source, page address |
 | `other` · Something else | detailed description |
 
@@ -171,7 +173,7 @@ console.log(agent.metrics());
 ## Roadmap
 
 - [x] Core: brief check, priority, workflow, metrics
-- [x] Request types with their own brief fields (8 types, an example brief for each)
+- [x] Request types with their own brief fields (10 types, an example brief for each)
 - [x] Demo and brief checker, no account needed
 - [x] MCP task connector with recipes (Linear, Asana, Jira, Notion, Trello)
 - [ ] Test the recipes on the real servers

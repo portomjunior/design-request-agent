@@ -1,0 +1,15 @@
+{
+  "type": "ux-flow",
+  "title": "Savings withdrawal flow",
+  "goal": "Let customers withdraw from savings without contacting support, to cut support tickets.",
+  "audience": "app users",
+  "deadline": "2027-03-20",
+  "references": "https://figma.com/file/current-savings and https://analytics.example.com/withdraw-funnel",
+  "impact": "customers",
+  "platform": "all",
+  "startEnd": "The user starts on the savings balance and ends with money back in the main wallet.",
+  "userStory": "new flow",
+  "edgeCases": "to explore",
+  "dataRules": "daily withdrawal limit and a 2FA check above 1,000 euros",
+  "currentState": "new"
+}
