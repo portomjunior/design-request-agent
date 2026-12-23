@@ -1,10 +1,21 @@
 import { checkBrief, fieldsFor } from "./lib/brief.js";
 import { prioritize } from "./lib/priority.js";
 
-const ICONS = {
-  "social-post": "💬", video: "🎬", deck: "📊", "one-pager": "📄", image: "🖼️",
-  screen: "📱", "ux-flow": "🧭", "new-product": "💡", "landing-page": "🌐", other: "✳️",
+// Line icons, 24px grid, 1.6 stroke: one consistent set, no emoji.
+const P = {
+  "social-post": '<path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  video: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Z"/>',
+  deck: '<path d="M3 4h18M4.5 4v10a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1V4M12 15v3.5M8.5 21 12 18.5l3.5 2.5"/><path d="M8.5 11.5V10M12 11.5V8M15.5 11.5V9"/>',
+  "one-pager": '<path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7l-4-4Z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 8.5h2"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.6"/><path d="m21 15.5-5-5L5 20"/>',
+  screen: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 18.5h3"/>',
+  "ux-flow": '<rect x="3" y="3.5" width="6" height="5" rx="1"/><rect x="15" y="9.5" width="6" height="5" rx="1"/><rect x="3" y="15.5" width="6" height="5" rx="1"/><path d="M9 6h3a1.5 1.5 0 0 1 1.5 1.5v3A1.5 1.5 0 0 0 15 12M9 18h3a1.5 1.5 0 0 0 1.5-1.5v-3A1.5 1.5 0 0 1 15 12"/>',
+  "new-product": '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3Z"/>',
+  "landing-page": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.5h18M6 6.3h.01M8.5 6.3h.01M7 12.5h10M9 15.5h6"/>',
+  other: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
 };
+const icon = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k] ?? P.other}</svg>`;
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 const $ = (s) => document.querySelector(s);
 const today = new Date().toISOString().slice(0, 10);
 const config = await (await fetch("lib/brief.config.json")).json();
@@ -21,7 +32,7 @@ for (const [key, t] of Object.entries(config.requestTypes)) {
   b.setAttribute("aria-checked", "false");
   b.dataset.type = key;
   const n = fieldsFor(key, config).filter((f) => !f.optional).length;
-  b.innerHTML = `<span class="ic">${ICONS[key] ?? "◆"}</span><span class="tl"></span><span class="ct">${n} questions</span>`;
+  b.innerHTML = `<span class="ic">${icon(key)}</span><span class="tl"></span><span class="ct">${n} questions</span>`;
   b.querySelector(".tl").textContent = t.label;
   b.addEventListener("click", () => pick(key));
   $("#types").append(b);
@@ -48,7 +59,7 @@ function renderFields() {
     wrap.className = "field";
     wrap.dataset.key = f.key;
     const id = `f-${f.key}`;
-    wrap.innerHTML = `<label for="${id}"><span class="lb"></span>${f.optional ? '<span class="opt">optional</span>' : ""}<span class="tick" aria-hidden="true">✓</span></label><p class="q"></p>`;
+    wrap.innerHTML = `<label for="${id}"><span class="lb"></span>${f.optional ? '<span class="opt">optional</span>' : ""}<span class="tick" aria-hidden="true">${CHECK}</span></label><p class="q"></p>`;
     wrap.querySelector(".lb").textContent = f.label;
     wrap.querySelector(".q").textContent = f.question;
 

@@ -1,0 +1,477 @@
+{
+  "fields": [
+    {
+      "key": "title",
+      "label": "Title",
+      "question": "What should we call this request?",
+      "minWords": 2
+    },
+    {
+      "key": "goal",
+      "label": "Business goal",
+      "question": "What business result should this help with, and for whom? (for example: more sign-ups, close a deal, launch a feature)",
+      "minWords": 6
+    },
+    {
+      "key": "audience",
+      "label": "Audience",
+      "question": "Who will see or use this: customers, prospects, partners, investors, the internal team?",
+      "minWords": 1
+    },
+    {
+      "key": "deadline",
+      "label": "Deadline",
+      "question": "When do you need the final version? Please give a date (YYYY-MM-DD).",
+      "type": "date"
+    },
+    {
+      "key": "references",
+      "label": "References and files",
+      "question": "Share links to references, examples you like, brand files, images or uploads the designer should use.",
+      "type": "links"
+    },
+    {
+      "key": "successMetric",
+      "label": "Success metric",
+      "question": "How will we know it worked?",
+      "minWords": 3,
+      "optional": true
+    },
+    {
+      "key": "approver",
+      "label": "Approver",
+      "question": "Who gives the final approval?",
+      "minWords": 1,
+      "optional": true
+    }
+  ],
+  "requestTypes": {
+    "social-post": {
+      "label": "Social media post",
+      "fields": [
+        {
+          "key": "channel",
+          "label": "Channel",
+          "question": "Where will it be posted: LinkedIn, Instagram, X, TikTok?",
+          "type": "choice",
+          "options": [
+            "LinkedIn",
+            "Instagram",
+            "X",
+            "TikTok",
+            "Facebook",
+            "YouTube"
+          ]
+        },
+        {
+          "key": "postFormat",
+          "label": "Post format",
+          "question": "Which format: single image, carousel, video or document?",
+          "type": "choice",
+          "options": [
+            "single image",
+            "carousel",
+            "video",
+            "document"
+          ]
+        },
+        {
+          "key": "finalCopy",
+          "label": "Final copy",
+          "question": "Paste the final text for the post and the visual, or link the doc. Design starts from approved copy.",
+          "minWords": 8
+        },
+        {
+          "key": "publishDate",
+          "label": "Publishing date",
+          "question": "When will it be published? (YYYY-MM-DD)",
+          "type": "date"
+        },
+        {
+          "key": "cta",
+          "label": "Call to action",
+          "question": "What should people do after seeing it: visit a link, comment, sign up?",
+          "minWords": 2,
+          "optional": true
+        }
+      ]
+    },
+    "video": {
+      "label": "Video or motion",
+      "fields": [
+        {
+          "key": "videoType",
+          "label": "Type of video",
+          "question": "Which type: ad, teaser, explainer, tutorial, testimonial, event recap or motion graphics?",
+          "type": "choice",
+          "options": [
+            "ad",
+            "teaser",
+            "explainer",
+            "tutorial",
+            "testimonial",
+            "event recap",
+            "motion graphics"
+          ]
+        },
+        {
+          "key": "duration",
+          "label": "Duration",
+          "question": "How many seconds? (for example 6, 15, 30, 60)",
+          "minWords": 1
+        },
+        {
+          "key": "ratio",
+          "label": "Format",
+          "question": "Which format: vertical 9:16, square 1:1, portrait 4:5 or horizontal 16:9?",
+          "type": "choice",
+          "options": [
+            "9:16",
+            "1:1",
+            "4:5",
+            "16:9"
+          ]
+        },
+        {
+          "key": "channel",
+          "label": "Channel",
+          "question": "Where will it run: Instagram, LinkedIn, YouTube, TikTok, the website, an event screen?",
+          "minWords": 1
+        },
+        {
+          "key": "script",
+          "label": "Script or storyboard",
+          "question": "Share the script or storyboard as a link, or write \"to write\" if the design team should draft it.",
+          "minWords": 1
+        },
+        {
+          "key": "finalCopy",
+          "label": "Text on screen",
+          "question": "What text appears on screen (titles, subtitles, end card)? Write \"none\" if there is none.",
+          "minWords": 1
+        },
+        {
+          "key": "audio",
+          "label": "Sound",
+          "question": "Music, voice-over, subtitles only, or silent?",
+          "minWords": 1
+        },
+        {
+          "key": "deliveryFormat",
+          "label": "Files to deliver",
+          "question": "Which files do you need: MP4, MOV, GIF, plus a cover image?",
+          "minWords": 1
+        }
+      ]
+    },
+    "deck": {
+      "label": "Presentation deck",
+      "fields": [
+        {
+          "key": "occasion",
+          "label": "Occasion",
+          "question": "Where will it be presented: board meeting, sales call, investors, conference, all-hands?",
+          "minWords": 2
+        },
+        {
+          "key": "keyMessages",
+          "label": "Key messages",
+          "question": "What are the 3 things the audience must remember?",
+          "minWords": 8
+        },
+        {
+          "key": "slides",
+          "label": "Length",
+          "question": "About how many slides, or how many minutes of talk?",
+          "minWords": 1
+        },
+        {
+          "key": "content",
+          "label": "Final copy and data",
+          "question": "Link the outline, final text and data (charts, numbers). Design starts from approved content.",
+          "type": "links"
+        },
+        {
+          "key": "presenter",
+          "label": "Presenter",
+          "question": "Who presents it, and will it also be sent as a PDF?",
+          "minWords": 2
+        },
+        {
+          "key": "deckFormat",
+          "label": "Format",
+          "question": "Which tool: Google Slides, PowerPoint, Keynote, Figma or PDF only?",
+          "type": "choice",
+          "options": [
+            "Google Slides",
+            "PowerPoint",
+            "Keynote",
+            "Figma",
+            "PDF"
+          ]
+        }
+      ]
+    },
+    "one-pager": {
+      "label": "One-pager",
+      "fields": [
+        {
+          "key": "format",
+          "label": "Format",
+          "question": "Printed, sent as a PDF, or both?",
+          "type": "choice",
+          "options": [
+            "print",
+            "PDF",
+            "both"
+          ]
+        },
+        {
+          "key": "keyMessages",
+          "label": "Key messages",
+          "question": "What must the reader understand in 10 seconds?",
+          "minWords": 6
+        },
+        {
+          "key": "content",
+          "label": "Final copy",
+          "question": "Link the final text and any numbers, logos or images to include.",
+          "type": "links"
+        },
+        {
+          "key": "cta",
+          "label": "Call to action",
+          "question": "What should the reader do next: book a call, visit the site, scan a QR code?",
+          "minWords": 2
+        }
+      ]
+    },
+    "image": {
+      "label": "Image or banner",
+      "fields": [
+        {
+          "key": "usage",
+          "label": "Where it is used",
+          "question": "Where will it appear: website, app, email, ad, event, print?",
+          "minWords": 1
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "question": "Which size in pixels or format (for example 1200x628, A4)? If unsure, describe the placement.",
+          "minWords": 1
+        },
+        {
+          "key": "finalCopy",
+          "label": "Text on the image",
+          "question": "What text goes on the image? Write \"none\" if there is no text.",
+          "minWords": 1
+        },
+        {
+          "key": "deliveryFormat",
+          "label": "Files to deliver",
+          "question": "Which files: PNG, JPG, SVG, source file?",
+          "minWords": 1
+        }
+      ]
+    },
+    "screen": {
+      "label": "Product screen (UI)",
+      "fields": [
+        {
+          "key": "platform",
+          "label": "Platform",
+          "question": "Which platform: iOS, Android, web or all?",
+          "type": "choice",
+          "options": [
+            "iOS",
+            "Android",
+            "web",
+            "all"
+          ]
+        },
+        {
+          "key": "userStory",
+          "label": "User story",
+          "question": "Walk us through it: who does what, and what should happen?",
+          "minWords": 8
+        },
+        {
+          "key": "currentState",
+          "label": "Current version",
+          "question": "Link the current screen, flow or ticket, or write \"new\" if it does not exist yet.",
+          "minWords": 1
+        },
+        {
+          "key": "constraints",
+          "label": "Constraints",
+          "question": "Any technical, legal or data limits the designer must know? Write \"none\" if there are none.",
+          "minWords": 1
+        }
+      ]
+    },
+    "ux-flow": {
+      "label": "UX flow or user journey",
+      "fields": [
+        {
+          "key": "platform",
+          "label": "Platform",
+          "question": "Which platform: iOS, Android, web or all?",
+          "type": "choice",
+          "options": [
+            "iOS",
+            "Android",
+            "web",
+            "all"
+          ]
+        },
+        {
+          "key": "startEnd",
+          "label": "Start and end",
+          "question": "Where does the user start, and where should they end up?",
+          "minWords": 6
+        },
+        {
+          "key": "userStory",
+          "label": "Steps today",
+          "question": "Describe the steps as they are today, or write \"new flow\" if it does not exist yet.",
+          "minWords": 2
+        },
+        {
+          "key": "edgeCases",
+          "label": "Edge cases",
+          "question": "What can go wrong: errors, empty states, missing permissions, slow network? Write \"to explore\" if the designer should map them.",
+          "minWords": 2
+        },
+        {
+          "key": "dataRules",
+          "label": "Business and data rules",
+          "question": "Which rules must the flow respect (limits, KYC, legal, roles)? Write \"none\" if there are none.",
+          "minWords": 1
+        },
+        {
+          "key": "currentState",
+          "label": "Current version",
+          "question": "Link the current flow, screens, analytics or ticket, or write \"new\".",
+          "minWords": 1
+        }
+      ]
+    },
+    "new-product": {
+      "label": "New product or feature concept",
+      "fields": [
+        {
+          "key": "problem",
+          "label": "Problem and evidence",
+          "question": "Which user problem should we solve, and what proves it: research, data, support tickets, sales feedback?",
+          "minWords": 8
+        },
+        {
+          "key": "targetUsers",
+          "label": "Target users",
+          "question": "Who exactly is it for? Describe the main user and their situation.",
+          "minWords": 4
+        },
+        {
+          "key": "hypothesis",
+          "label": "Hypothesis",
+          "question": "What do we believe will happen, and how will we test it?",
+          "minWords": 8
+        },
+        {
+          "key": "scope",
+          "label": "Scope",
+          "question": "What is in the first version, and what is explicitly out?",
+          "minWords": 6
+        },
+        {
+          "key": "stakeholders",
+          "label": "Decision makers",
+          "question": "Who decides and who must be involved: product, tech, business, legal?",
+          "minWords": 2
+        },
+        {
+          "key": "expectedOutput",
+          "label": "Expected output",
+          "question": "What do you expect from design: discovery workshop, concept, clickable prototype or full design?",
+          "type": "choice",
+          "options": [
+            "discovery workshop",
+            "concept",
+            "clickable prototype",
+            "full design"
+          ]
+        },
+        {
+          "key": "research",
+          "label": "Existing research",
+          "question": "Link existing research, competitor analysis or data, or write \"none yet\".",
+          "minWords": 2,
+          "optional": true
+        }
+      ]
+    },
+    "landing-page": {
+      "label": "Landing page",
+      "fields": [
+        {
+          "key": "cta",
+          "label": "Main action",
+          "question": "What is the one thing visitors should do: sign up, book a demo, download?",
+          "minWords": 2
+        },
+        {
+          "key": "finalCopy",
+          "label": "Final copy",
+          "question": "Link the final text for each section, or say who writes it and when it is ready.",
+          "minWords": 3
+        },
+        {
+          "key": "trafficSource",
+          "label": "Traffic source",
+          "question": "Where do visitors come from: ads, email, social, search?",
+          "minWords": 1
+        },
+        {
+          "key": "url",
+          "label": "Page address",
+          "question": "Which URL will it live on? Write \"to define\" if it is not decided.",
+          "minWords": 1
+        }
+      ]
+    },
+    "other": {
+      "label": "Something else",
+      "fields": [
+        {
+          "key": "details",
+          "label": "Details",
+          "question": "Describe what you need, the format and where it will be used.",
+          "minWords": 10
+        }
+      ]
+    }
+  },
+  "vagueWords": [
+    "asap",
+    "tbd",
+    "?",
+    "soon",
+    "something",
+    "whatever",
+    "idk",
+    "n/a",
+    "-",
+    "later",
+    "same as before"
+  ],
+  "priority": {
+    "impact": {
+      "revenue": 3,
+      "customers": 2,
+      "internal": 1
+    },
+    "urgentWithinDays": 3,
+    "soonWithinDays": 10
+  }
+}

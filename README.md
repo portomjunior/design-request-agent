@@ -103,13 +103,27 @@ Everything lives in [`config/brief.config.json`](config/brief.config.json): the 
 
 ## The visual brief form
 
-A page anyone in the company can use, no technical skills needed: [portomjunior.github.io/design-request-agent](https://portomjunior.github.io/design-request-agent/).
+A page anyone in the company can use, no technical skills needed, with clean line icons and a live check: [portomjunior.github.io/design-request-agent](https://portomjunior.github.io/design-request-agent/).
 
 - Pick the type of request, and only its questions appear.
 - See in real time what is missing, and the priority the request will get.
 - Copy the finished brief for Slack or Teams, or as JSON for the agent.
 
-It checks briefs with **the same rules as the agent**, and it is built from your config: change the types or questions in `config/brief.config.json`, run `npm run build:form`, and the form follows. To host your own copy for free, fork the repo and turn on GitHub Pages (Settings → Pages → branch `main`, folder `/docs`).
+It checks briefs with **the same rules as the agent**, and it is built from your config: change the types or questions in `config/brief.config.json`, run `npm run build`, and the form follows. To host your own copy for free, fork the repo and turn on GitHub Pages (Settings → Pages → branch `main`, folder `/docs`).
+
+## Write the brief with Claude
+
+Some briefs are long to type. With the **design-brief** Claude skill, the requester describes the need in their own words, or pastes a doc or a screenshot. Claude picks the type of request, fills everything it can from what was said, and **asks only what is missing**, a few questions at a time. It never invents a date, a link or the copy, and it applies the same rules as the agent. The result is a brief ready to paste in Slack, with its priority, plus the JSON for the agent.
+
+> **You:** I need a 15 second video for Instagram to tease the savings launch on 10 March, for our customers.
+>
+> **Claude:** Got it, a video. I have the format, channel, duration and audience. Three things to start: what result should it bring (for example, more people turning on notifications)? When do you need the final file? And is there a script, or should design write it?
+
+**Use it in Claude (claude.ai or the desktop app):** download [`skill/design-brief.zip`](skill/design-brief.zip), then upload it in Settings → Capabilities → Skills.
+
+**Use it in Claude Code:** copy the folder into your skills: `cp -r skill/design-brief ~/.claude/skills/`
+
+The skill carries your `config/brief.config.json`. After you change types or questions, run `npm run build` to update the skill and the form together.
 
 ## How it works: tool-agnostic by design
 
@@ -138,7 +152,7 @@ Instead of one connector per tool, the agent talks to your task tool through its
 
 | Recipe | Status |
 |---|---|
-| [`example.json`](recipes/tasks/example.json) · fake board in this repo | ✅ tested |
+| [`example.json`](recipes/tasks/example.json) · fake board in this repo | tested |
 | [`linear.json`](recipes/tasks/linear.json) | starting point, not yet tested on the real server |
 | [`asana.json`](recipes/tasks/asana.json) | starting point, not yet tested on the real server |
 | [`jira.json`](recipes/tasks/jira.json) | starting point, not yet tested on the real server |
@@ -190,12 +204,12 @@ console.log(agent.metrics());
 - [x] Request types with their own brief fields (10 types, an example brief for each)
 - [x] Demo and brief checker, no account needed
 - [x] Visual brief form, built from the config
+- [x] Claude skill: write the brief by conversation
 - [x] MCP task connector with recipes (Linear, Asana, Jira, Notion, Trello)
 - [ ] Test the recipes on the real servers
 - [ ] Chat connector (Slack first, then Teams), with a request form per type
 - [ ] Claude adapter: AI review of the brief
 - [ ] Weekly shiplog: every Friday, a summary of what design shipped, posted to the team channel with the week's numbers
-- [ ] Claude skill: check a brief straight from Claude, no install
 - [ ] Deploy guide (Docker, Railway, Render)
 
 ## Run the tests

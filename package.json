@@ -15,7 +15,7 @@
     "mcp:tools": "node scripts/mcp-tools.js",
     "test": "node --test",
     "template": "node scripts/template.js",
-    "build:form": "node scripts/build-form.js"
+    "build": "node scripts/build-form.js"
   },
   "keywords": [
     "ai-agent",

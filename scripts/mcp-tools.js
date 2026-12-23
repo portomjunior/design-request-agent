@@ -19,6 +19,6 @@ for (const t of tools) {
   console.log(`- ${t.name}(${args})${used}\n  ${t.description ?? ""}`);
 }
 for (const needed of [recipe.createCard?.tool, recipe.setStatus?.tool].filter(Boolean)) {
-  if (!tools.some((t) => t.name === needed)) console.log(`\n⚠ The recipe uses "${needed}", which this server does not offer. Update the recipe.`);
+  if (!tools.some((t) => t.name === needed)) console.log(`\nWarning: the recipe uses "${needed}", which this server does not offer. Update the recipe.`);
 }
 await client.close();
