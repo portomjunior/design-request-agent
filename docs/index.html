@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design request: brief form</title>
+<meta name="description" content="Ask the design team for anything. The form adapts to your request and tells you what is missing before work starts.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111'/><path d='M9 17l5 5 9-11' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://github.com/portomjunior/design-request-agent">design-request-agent</a>
+    <a class="gh" href="https://github.com/portomjunior/design-request-agent">View on GitHub ↗</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p class="eyebrow">Design request</p>
+    <h1>What do you need from design?</h1>
+    <p class="lede">Pick a type. The form asks only what the designer needs for it, and work starts once the brief is complete.</p>
+  </section>
+
+  <div class="layout">
+    <div class="formcol">
+      <section class="step">
+        <h2><span class="num">1</span>Type of request</h2>
+        <div class="types" id="types" role="radiogroup" aria-label="Type of request"></div>
+      </section>
+
+      <form id="form" class="step" hidden autocomplete="off">
+        <h2><span class="num">2</span>The brief</h2>
+        <div id="fields"></div>
+        <div class="field">
+          <label for="f-impact">Business impact</label>
+          <p class="q">Who feels it if this is late? This sets the priority.</p>
+          <div class="seg" id="f-impact" role="radiogroup">
+            <button type="button" data-v="revenue">Revenue</button>
+            <button type="button" data-v="customers">Customers</button>
+            <button type="button" data-v="internal" class="on">Internal</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <aside class="side" id="side" hidden>
+      <div class="card">
+        <div class="meter">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="bar" id="ring"/></svg>
+          <div class="pct"><strong id="pct">0%</strong><span>complete</span></div>
+        </div>
+        <p class="status" id="status">Start with the title.</p>
+        <div class="prio" id="prio" hidden></div>
+        <ul class="missing" id="missing"></ul>
+        <div class="actions">
+          <button class="btn" id="send" type="button" disabled><span class="long">Copy brief for Slack</span><span class="short">Copy brief</span></button>
+          <button class="btn ghost" id="json" type="button">Copy as JSON</button>
+        </div>
+        <p class="hint" id="hint">The agent stops incomplete briefs. Everything here is checked with the same rules.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <p>Open source, MIT. Each team edits <code>config/brief.config.json</code> to change the types and questions: this form follows. Made by <a href="https://marcelo-porto.vercel.app">Marcelo Porto Jr</a>.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

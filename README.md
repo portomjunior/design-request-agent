@@ -4,6 +4,10 @@
 
 Built for small design teams, solo designers and design founders: the people who get requests from everywhere and struggle to show leadership how much they deliver.
 
+**[Try the brief form →](https://portomjunior.github.io/design-request-agent/)** No install, no account.
+
+[![The brief form: pick a type of request, answer only the questions that matter for it, and see what is missing before work starts](docs/screenshot.png)](https://portomjunior.github.io/design-request-agent/)
+
 ## The problem
 
 In most companies, design requests arrive by DM, half-written, all "urgent". Marketing needs a video, sales a one-pager, the CEO an image for tomorrow. The designer spends the first days chasing information, the work starts late and gets redone, and at the end of the quarter nobody can say how much the design team delivered.
@@ -97,6 +101,16 @@ Design starts from **approved copy**: for posts, decks, videos and pages, the br
 
 Everything lives in [`config/brief.config.json`](config/brief.config.json): the types, their fields, the question asked for each, the words that count as vague and the priority weights. Each team can add or change types without touching code.
 
+## The visual brief form
+
+A page anyone in the company can use, no technical skills needed: [portomjunior.github.io/design-request-agent](https://portomjunior.github.io/design-request-agent/).
+
+- Pick the type of request, and only its questions appear.
+- See in real time what is missing, and the priority the request will get.
+- Copy the finished brief for Slack or Teams, or as JSON for the agent.
+
+It checks briefs with **the same rules as the agent**, and it is built from your config: change the types or questions in `config/brief.config.json`, run `npm run build:form`, and the form follows. To host your own copy for free, fork the repo and turn on GitHub Pages (Settings → Pages → branch `main`, folder `/docs`).
+
 ## How it works: tool-agnostic by design
 
 The core holds the method and never talks to a tool directly. Tools plug in through three small contracts:
@@ -175,6 +189,7 @@ console.log(agent.metrics());
 - [x] Core: brief check, priority, workflow, metrics
 - [x] Request types with their own brief fields (10 types, an example brief for each)
 - [x] Demo and brief checker, no account needed
+- [x] Visual brief form, built from the config
 - [x] MCP task connector with recipes (Linear, Asana, Jira, Notion, Trello)
 - [ ] Test the recipes on the real servers
 - [ ] Chat connector (Slack first, then Teams), with a request form per type
