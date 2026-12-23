@@ -14,10 +14,12 @@ function setup(llm = createOfflineLLM()) {
 }
 
 const brief = {
+  type: "screen",
+  platform: "iOS",
+  userStory: "A new user opens the app and understands it in one screen before signing up.",
   title: "New onboarding screen",
   goal: "Half of new users leave on the first screen of the app.",
   audience: "new users",
-  deliverable: "mobile screen",
   deadline: "2027-01-07",
   references: "https://figma.com/file/x",
   impact: "customers",
@@ -38,7 +40,11 @@ test("answering the questions creates a prioritized card and tells the team", as
   const done = await agent.answer(r.id, brief);
   assert.equal(done.status, "ready");
   assert.equal(done.priority.level, "P1");
-  assert.equal(tasks.cards.get(done.cardId).title, "[P1] New onboarding screen");
+  const card = tasks.cards.get(done.cardId);
+  assert.equal(card.title, "[P1] New onboarding screen");
+  assert.match(card.description, /Type: Product screen or flow/);
+  assert.match(card.description, /Platform: iOS/);
+  assert.deepEqual(card.labels, ["screen", "customers"]);
   assert.ok(chat.messages.some((m) => m.to === "#design-requests" && m.text.includes("P1")));
 });
 

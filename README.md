@@ -6,13 +6,13 @@ Built for small design teams, solo designers and design founders: the people who
 
 ## The problem
 
-In most companies, design requests arrive by DM, half-written, all "urgent". The designer spends the first days chasing information, the work starts late and gets redone, and at the end of the quarter nobody can say how much the design team delivered.
+In most companies, design requests arrive by DM, half-written, all "urgent". Marketing needs a video, sales a one-pager, the CEO an image for tomorrow. The designer spends the first days chasing information, the work starts late and gets redone, and at the end of the quarter nobody can say how much the design team delivered.
 
 ## The method
 
 The agent does what a good design lead does, every time and for every request:
 
-1. **Checks the brief.** A request only starts once the goal, audience, deliverable, deadline and references are clear. If something is missing or vague ("asap", "tbd"), it asks the requester, in plain words.
+1. **Checks the brief, adapted to the request.** A video needs a duration, a format and a channel. A deck needs the occasion and the content. Each type of request asks for its own details, on top of the basics: goal, audience, deadline and references. If something is missing or vague ("asap", "tbd"), the agent asks the requester, in plain words. **No complete brief, no work started.**
 2. **Prioritizes it.** Priority = impact x urgency, so everyone can read why a request is P1.
 3. **Creates the card** in your task tool, and tells the team.
 4. **Keeps the requester updated** at every status change, without anyone asking "any news?".
@@ -37,18 +37,20 @@ No account and no key needed. Requires Node.js 20 or later.
 ```bash
 git clone https://github.com/portomjunior/design-request-agent
 cd design-request-agent
+npm install
 npm run demo
 ```
 
 The demo plays two weeks of a small design team in under a second:
 
 ```
-Mon 4 Jan  Ana (Growth) sends a request in a hurry:
+Mon 4 Jan  Ana (Growth) asks for a product screen, in a hurry:
   bot → @ana
     Thanks @ana! Before the design team starts, a few details are needed:
     - Goal (too vague): What problem should this design solve, and for whom?
     - Deadline (missing): When do you need it? Please give a date (YYYY-MM-DD).
-    - References (missing): Can you share links: current screens, Figma, docs or examples?
+    - References (missing): Can you share links: current version, docs, brand files or examples you like?
+    - User story (missing): Walk us through it: who does what, and what should happen?
 
 Mon 4 Jan  Ana answers the questions:
   bot → @ana
@@ -64,11 +66,33 @@ Two-week report
   Incomplete briefs stopped  2 (before anyone started work)
 ```
 
+See the cards go to a task board through MCP, still with no account:
+
+```bash
+npm run demo:mcp
+```
+
 Check one of your own briefs:
 
 ```bash
 npm run check -- demo/example-brief.json
 ```
+
+## Request types
+
+Each type asks for its own details, on top of the common fields (title, goal, audience, deadline, references):
+
+| Type | Extra details asked |
+|---|---|
+| `screen` · Product screen or flow | platform, user story |
+| `landing-page` · Landing page | main action, copy |
+| `deck` · Presentation deck | occasion, length, content |
+| `one-pager` · One-pager | format, content |
+| `video` · Video or motion | duration, format (9:16, 1:1, 16:9), channel, script |
+| `image` · Image or social post | channel, size, text on the image |
+| `other` · Something else | details |
+
+Everything lives in [`config/brief.config.json`](config/brief.config.json): the types, their fields, the question asked for each, the words that count as vague and the priority weights. Each team can add or change types without touching code.
 
 ## How it works: tool-agnostic by design
 
@@ -77,8 +101,8 @@ The core holds the method and never talks to a tool directly. Tools plug in thro
 ```
                   ┌──────────────────────────────┐
   chat adapter ──▶│            core              │──▶ task adapter
-  Slack, Teams,   │  brief check  ·  priority    │    Trello, Linear,
-  Google Chat     │  workflow     ·  metrics     │    Jira, Notion
+  Slack, Teams,   │  brief check  ·  priority    │    any tool with an MCP server:
+  Google Chat     │  workflow     ·  metrics     │    Linear, Asana, Jira, Notion, Trello
                   └──────────────┬───────────────┘
                                  │
                             LLM adapter
@@ -88,25 +112,57 @@ The core holds the method and never talks to a tool directly. Tools plug in thro
 | Contract | Methods | Examples |
 |---|---|---|
 | `chat` | `send(to, text)` | Slack, Microsoft Teams, Google Chat |
-| `tasks` | `createCard(card)`, `setStatus(id, status)` | Trello, Linear, Jira, Notion |
+| `tasks` | `createCard(card)`, `setStatus(id, status)` | Linear, Asana, Jira, Notion, Trello |
 | `llm` | `reviewBrief(brief)` returns extra questions | Claude, or any model |
 
-The brief rules live in [`config/brief.config.json`](config/brief.config.json): required fields, the question asked for each, the words that count as vague and the priority weights. Each team can adapt them without touching code.
+## One task connector for every tool: MCP
+
+Instead of one connector per tool, the agent talks to your task tool through its **MCP server** ([Model Context Protocol](https://modelcontextprotocol.io)). The differences between tools live in a small JSON **recipe**, not in code: which tool creates a card, which one changes its status, and where each field goes.
+
+| Recipe | Status |
+|---|---|
+| [`example.json`](recipes/tasks/example.json) · fake board in this repo | ✅ tested |
+| [`linear.json`](recipes/tasks/linear.json) | starting point, not yet tested on the real server |
+| [`asana.json`](recipes/tasks/asana.json) | starting point, not yet tested on the real server |
+| [`jira.json`](recipes/tasks/jira.json) | starting point, not yet tested on the real server |
+| [`notion.json`](recipes/tasks/notion.json) | starting point, not yet tested on the real server |
+| [`trello.json`](recipes/tasks/trello.json) | starting point, not yet tested on the real server |
+
+To use your tool:
+
+1. Copy `.env.example` to `.env` and fill in the keys for your tool.
+2. Check that the recipe matches your server's tools: `npm run mcp:tools -- recipes/tasks/linear.json`.
+3. Run the agent with that recipe: `npm run demo:mcp -- recipes/tasks/linear.json`.
+
+Your tool is not listed? Copy a recipe, adjust the two tool names and their arguments, and open a pull request. No code needed. If you test a recipe on the real server, set `"verified": true` and tell us.
+
+## Safety
+
+The agent is built to do as little as possible inside your tools:
+
+- **Only two actions:** create a card and change its status. The MCP adapter refuses any other tool, even if the server offers it. It never deletes anything.
+- **No secrets in recipes or code:** keys are read from environment variables (`{{env.NAME}}`), and `.env` is ignored by git.
+- **Local MCP servers only get what they need:** `PATH`, `HOME` and the variables their recipe passes.
+
+Details in [SECURITY.md](SECURITY.md).
 
 ## Use it in code
 
 ```js
-import { createAgent, createMemoryChat, createMemoryTasks, createOfflineLLM } from "design-request-agent";
-import config from "./config/brief.config.json" with { type: "json" };
+import { readFile } from "node:fs/promises";
+import { createAgent, createMemoryChat, connectMcp, createMcpTasks, createOfflineLLM } from "design-request-agent";
+
+const config = JSON.parse(await readFile("config/brief.config.json", "utf8"));
+const recipe = JSON.parse(await readFile("recipes/tasks/linear.json", "utf8"));
 
 const agent = createAgent({
-  chat: createMemoryChat(),   // swap for a Slack or Teams adapter
-  tasks: createMemoryTasks(), // swap for a Trello or Linear adapter
-  llm: createOfflineLLM(),    // swap for the Claude adapter
+  chat: createMemoryChat(),                                         // swap for a Slack or Teams adapter
+  tasks: createMcpTasks({ client: await connectMcp(recipe.server), recipe }),
+  llm: createOfflineLLM(),                                          // swap for the Claude adapter
   config,
 });
 
-const request = await agent.submit({ title: "Pricing page refresh", goal: "..." }, "@leo");
+const request = await agent.submit({ type: "video", title: "Launch teaser", /* ... */ }, "@mia");
 await agent.setStatus(request.id, "in_progress");
 console.log(agent.metrics());
 ```
@@ -114,14 +170,15 @@ console.log(agent.metrics());
 ## Roadmap
 
 - [x] Core: brief check, priority, workflow, metrics
+- [x] Request types with their own brief fields
 - [x] Demo and brief checker, no account needed
-- [ ] Trello adapter
-- [ ] Slack adapter
+- [x] MCP task connector with recipes (Linear, Asana, Jira, Notion, Trello)
+- [ ] Test the recipes on the real servers
+- [ ] Chat connector (Slack first, then Teams), with a request form per type
 - [ ] Claude adapter: AI review of the brief
 - [ ] Weekly shiplog: every Friday, a summary of what design shipped, posted to the team channel with the week's numbers
 - [ ] Claude skill: check a brief straight from Claude, no install
 - [ ] Deploy guide (Docker, Railway, Render)
-- [ ] More adapters: Linear, Jira, Microsoft Teams
 
 ## Run the tests
 
@@ -131,6 +188,6 @@ npm test
 
 ## About
 
-Made by [Marcelo Porto Jr](https://marcelo-porto.vercel.app), Senior Product Designer. I design products and build the tools that help design teams work better. Questions, ideas or a new adapter? Open an issue.
+Made by [Marcelo Porto Jr](https://marcelo-porto.vercel.app), Senior Product Designer. I design products and build the tools that help design teams work better. Questions, ideas or a new recipe? Open an issue.
 
 MIT License.

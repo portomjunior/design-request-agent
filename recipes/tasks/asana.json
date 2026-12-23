@@ -1,0 +1,14 @@
+{
+  "name": "Asana",
+  "verified": false,
+  "notes": "Starting point for Asana's MCP server. Asana tasks are open or completed, so only \"done\" changes the task. Check the tool names with `npm run mcp:tools -- recipes/tasks/asana.json` before use.",
+  "server": { "url": "https://mcp.asana.com/sse", "headers": { "Authorization": "Bearer {{env.ASANA_TOKEN}}" } },
+  "createCard": {
+    "tool": "asana_create_task",
+    "args": { "project_id": "{{env.ASANA_PROJECT_ID}}", "name": "{{title}}", "notes": "{{description}}" },
+    "idFrom": "data.gid",
+    "urlFrom": "data.permalink_url"
+  },
+  "setStatus": { "tool": "asana_update_task", "args": { "task_id": "{{cardId}}", "completed": "{{target}}" } },
+  "statusMap": { "done": true }
+}

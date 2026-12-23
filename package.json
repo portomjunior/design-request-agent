@@ -1,17 +1,38 @@
 {
   "name": "design-request-agent",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Open-source AI agent that checks design briefs, prioritizes requests and measures the impact of small design teams. Works with your own chat and task tools.",
   "type": "module",
   "main": "src/index.js",
   "exports": "./src/index.js",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "demo": "node demo/run.js",
+    "demo:mcp": "node demo/mcp.js",
     "check": "node demo/check.js",
+    "mcp:tools": "node scripts/mcp-tools.js",
     "test": "node --test"
   },
-  "keywords": ["design-ops", "design-requests", "brief", "ai-agent", "claude", "slack", "trello", "linear"],
+  "keywords": [
+    "ai-agent",
+    "asana",
+    "brief",
+    "claude",
+    "design-ops",
+    "design-requests",
+    "jira",
+    "linear",
+    "mcp",
+    "model-context-protocol",
+    "notion",
+    "slack",
+    "trello"
+  ],
   "author": "Marcelo Porto Jr (https://marcelo-porto.vercel.app)",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3"
+  }
 }

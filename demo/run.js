@@ -22,8 +22,8 @@ const say = (iso, text) => console.log(`\n${dim(day(iso))}  ${text}`);
 const agent = createAgent({ chat, tasks: createMemoryTasks(), llm: createOfflineLLM(), config, clock: () => now });
 
 // 1. An incomplete brief is stopped before anyone starts working.
-say(at("2027-01-04T09:00:00Z"), "Ana (Growth) sends a request in a hurry:");
-const r1 = await agent.submit({ title: "New onboarding screen", goal: "asap", audience: "new users", deliverable: "mobile screen" }, "@ana");
+say(at("2027-01-04T09:00:00Z"), "Ana (Growth) asks for a product screen, in a hurry:");
+const r1 = await agent.submit({ type: "screen", title: "New onboarding screen", goal: "asap", audience: "new users", platform: "iOS" }, "@ana");
 
 // 2. Ana answers. The brief is complete, so it becomes a card with a priority.
 say(at("2027-01-04T09:40:00Z"), "Ana answers the questions:");
@@ -32,16 +32,17 @@ await agent.answer(r1.id, {
   deadline: "2027-01-07",
   references: "https://figma.com/file/current-onboarding",
   impact: "customers",
+  userStory: "A new user opens the app, understands what it does in one screen and taps to create an account.",
   successMetric: "More sign-ups from the first screen",
 });
 
 // 3. The next two weeks: new requests arrive while the team works.
 //    Every status change reaches the requester, without anyone asking "any news?".
 const timeline = [
-  ["2027-01-04T14:00:00Z", "submit", "@leo", { title: "Pricing page refresh", goal: "Visitors do not see the difference between plans, so they leave the pricing page.", audience: "website visitors", deliverable: "landing page", deadline: "2027-01-13", references: "https://example.com/pricing", impact: "revenue" }],
+  ["2027-01-04T14:00:00Z", "submit", "@leo", { type: "landing-page", title: "Pricing page refresh", goal: "Visitors do not see the difference between plans, so they leave the pricing page.", audience: "website visitors", deadline: "2027-01-13", references: "https://example.com/pricing", cta: "start free trial", copy: "Marketing writes it, draft in the shared doc", impact: "revenue" }],
   ["2027-01-05T09:00:00Z", "move", "REQ-1", "in_progress"],
-  ["2027-01-05T10:00:00Z", "submit", "@mia", { title: "Team offsite slides", goal: "Present the design roadmap for next quarter to the whole company team.", audience: "internal team", deliverable: "slide deck", deadline: "2027-01-22", references: "https://docs.example.com/roadmap", impact: "internal" }],
-  ["2027-01-06T11:00:00Z", "submit", "@sam", { title: "Card", goal: "tbd", audience: "", deliverable: "something" }],
+  ["2027-01-05T10:00:00Z", "submit", "@mia", { type: "video", title: "Product launch teaser", goal: "Announce the new savings feature to existing customers before the launch day.", audience: "customers", deadline: "2027-01-22", references: "https://brand.example.com/kit", duration: "15 s", ratio: "9:16", channel: "Instagram", script: "to write", impact: "customers" }],
+  ["2027-01-06T11:00:00Z", "submit", "@sam", { type: "deck", title: "Board deck", goal: "tbd", audience: "investors", occasion: "board meeting" }],
   ["2027-01-06T15:00:00Z", "move", "REQ-1", "in_review"],
   ["2027-01-07T11:00:00Z", "move", "REQ-1", "done"],
   ["2027-01-08T09:00:00Z", "move", "REQ-2", "in_progress"],
@@ -51,7 +52,7 @@ const timeline = [
 ];
 for (const [iso, kind, who, payload] of timeline) {
   if (kind === "submit") {
-    say(at(iso), `${who} sends "${payload.title}":`);
+    say(at(iso), `${who} asks for a ${config.requestTypes[payload.type].label.toLowerCase()}: "${payload.title}"`);
     await agent.submit(payload, who);
   } else {
     say(at(iso), `Design team moves ${who} to ${payload}:`);

@@ -1,0 +1,15 @@
+{
+  "name": "Example board (local fake server)",
+  "verified": true,
+  "notes": "Runs the fake MCP task server in this repo. Used by `npm run demo:mcp` and the tests.",
+  "server": { "command": "node", "args": ["scripts/fake-task-server.js"] },
+  "priorityMap": { "P1": 1, "P2": 2, "P3": 3 },
+  "createCard": {
+    "tool": "create_card",
+    "args": { "title": "{{title}}", "description": "{{description}}", "priority": "{{priorityNumber}}", "labels": "{{labels}}" },
+    "idFrom": "id",
+    "urlFrom": "url"
+  },
+  "setStatus": { "tool": "move_card", "args": { "id": "{{cardId}}", "column": "{{target}}" } },
+  "statusMap": { "ready": "To do", "in_progress": "Doing", "in_review": "Review", "done": "Done" }
+}

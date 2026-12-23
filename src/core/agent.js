@@ -1,6 +1,6 @@
 // The agent: brief check -> priority -> card -> updates -> metrics.
 
-import { checkBrief, followUpMessage } from "./brief.js";
+import { checkBrief, followUpMessage, fieldsFor } from "./brief.js";
 import { prioritize } from "./priority.js";
 import { move, LABELS } from "./workflow.js";
 import { summarize } from "./metrics.js";
@@ -41,9 +41,9 @@ export function createAgent({ chat, tasks, llm, config, clock = () => new Date()
     const priority = prioritize(req.brief, config, { today: today() });
     const card = await tasks.createCard({
       title: `[${priority.level}] ${req.brief.title}`,
-      description: describe(req.brief, priority),
+      description: describe(req.brief, priority, config),
       priority: priority.level,
-      labels: [req.brief.impact ?? "internal"],
+      labels: [req.brief.type, req.brief.impact ?? "internal"].filter(Boolean),
     });
     const ready = move({ ...req, check: result, priority, cardId: card.id, cardUrl: card.url }, "ready", now());
     await chat.send(req.requester, `Your request "${req.brief.title}" is in the queue as ${priority.level}. Track it here: ${card.url ?? card.id}`);
@@ -91,14 +91,12 @@ export function createAgent({ chat, tasks, llm, config, clock = () => new Date()
   }
 }
 
-function describe(brief, priority) {
-  return [
-    `Goal: ${brief.goal}`,
-    `Audience: ${brief.audience}`,
-    `Deliverable: ${brief.deliverable}`,
-    `Deadline: ${brief.deadline}`,
-    `References: ${brief.references}`,
-    brief.successMetric ? `Success metric: ${brief.successMetric}` : null,
-    `Priority: ${priority.level} (${priority.reasons.join(", ")})`,
-  ].filter(Boolean).join("\n");
+function describe(brief, priority, config) {
+  const type = config.requestTypes?.[brief.type];
+  const lines = [type ? `Type: ${type.label}` : null];
+  for (const f of fieldsFor(brief.type, config)) {
+    if (brief[f.key]) lines.push(`${f.label}: ${brief[f.key]}`);
+  }
+  lines.push(`Priority: ${priority.level} (${priority.reasons.join(", ")})`);
+  return lines.filter(Boolean).join("\n");
 }

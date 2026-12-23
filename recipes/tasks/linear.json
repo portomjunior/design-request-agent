@@ -1,0 +1,15 @@
+{
+  "name": "Linear",
+  "verified": false,
+  "notes": "Starting point for Linear's MCP server. Check the tool and argument names with `npm run mcp:tools -- recipes/tasks/linear.json` before use, then set verified to true.",
+  "server": { "url": "https://mcp.linear.app/mcp", "headers": { "Authorization": "Bearer {{env.LINEAR_API_KEY}}" } },
+  "priorityMap": { "P1": 1, "P2": 2, "P3": 3 },
+  "createCard": {
+    "tool": "create_issue",
+    "args": { "team": "{{env.LINEAR_TEAM}}", "title": "{{title}}", "description": "{{description}}", "priority": "{{priorityNumber}}" },
+    "idFrom": "id",
+    "urlFrom": "url"
+  },
+  "setStatus": { "tool": "update_issue", "args": { "id": "{{cardId}}", "state": "{{target}}" } },
+  "statusMap": { "in_progress": "In Progress", "in_review": "In Review", "done": "Done" }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Trello",
+  "verified": false,
+  "notes": "Starting point for a community Trello MCP server run locally. Lists are columns: put your list ids in .env. Check the tool names with `npm run mcp:tools -- recipes/tasks/trello.json` before use.",
+  "server": {
+    "command": "npx",
+    "args": ["-y", "@delorenj/mcp-server-trello"],
+    "env": { "TRELLO_API_KEY": "{{env.TRELLO_API_KEY}}", "TRELLO_TOKEN": "{{env.TRELLO_TOKEN}}", "TRELLO_BOARD_ID": "{{env.TRELLO_BOARD_ID}}" }
+  },
+  "createCard": {
+    "tool": "add_card_to_list",
+    "args": { "listId": "{{env.TRELLO_LIST_READY}}", "name": "{{title}}", "description": "{{description}}" },
+    "idFrom": "id",
+    "urlFrom": "url"
+  },
+  "setStatus": { "tool": "move_card", "args": { "cardId": "{{cardId}}", "listId": "{{target}}" } },
+  "statusMap": { "in_progress": "{{env.TRELLO_LIST_DOING}}", "in_review": "{{env.TRELLO_LIST_REVIEW}}", "done": "{{env.TRELLO_LIST_DONE}}" }
+}

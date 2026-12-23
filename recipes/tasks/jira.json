@@ -1,0 +1,14 @@
+{
+  "name": "Jira",
+  "verified": false,
+  "notes": "Starting point for Atlassian's MCP server. Jira moves issues with transitions: put your transition ids in statusMap. Check the tool names with `npm run mcp:tools -- recipes/tasks/jira.json` before use.",
+  "server": { "url": "https://mcp.atlassian.com/v1/sse", "headers": { "Authorization": "Bearer {{env.ATLASSIAN_TOKEN}}" } },
+  "createCard": {
+    "tool": "createJiraIssue",
+    "args": { "cloudId": "{{env.JIRA_CLOUD_ID}}", "projectKey": "{{env.JIRA_PROJECT_KEY}}", "issueTypeName": "Task", "summary": "{{title}}", "description": "{{description}}" },
+    "idFrom": "key",
+    "urlFrom": "self"
+  },
+  "setStatus": { "tool": "transitionJiraIssue", "args": { "cloudId": "{{env.JIRA_CLOUD_ID}}", "issueIdOrKey": "{{cardId}}", "transition": { "id": "{{target}}" } } },
+  "statusMap": { "in_progress": "{{env.JIRA_TRANSITION_IN_PROGRESS}}", "done": "{{env.JIRA_TRANSITION_DONE}}" }
+}

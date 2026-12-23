@@ -1,0 +1,14 @@
+{
+  "name": "Notion",
+  "verified": false,
+  "notes": "Starting point for Notion's MCP server, writing to a database with a Status property. Check the tool names with `npm run mcp:tools -- recipes/tasks/notion.json` before use.",
+  "server": { "url": "https://mcp.notion.com/mcp", "headers": { "Authorization": "Bearer {{env.NOTION_TOKEN}}" } },
+  "createCard": {
+    "tool": "notion-create-pages",
+    "args": { "parent": { "database_id": "{{env.NOTION_DATABASE_ID}}" }, "pages": [{ "properties": { "Name": "{{title}}", "Status": "To do" }, "content": "{{description}}" }] },
+    "idFrom": "pages.0.id",
+    "urlFrom": "pages.0.url"
+  },
+  "setStatus": { "tool": "notion-update-page", "args": { "page_id": "{{cardId}}", "properties": { "Status": "{{target}}" } } },
+  "statusMap": { "in_progress": "In progress", "in_review": "In review", "done": "Done" }
+}
