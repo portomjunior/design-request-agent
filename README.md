@@ -163,7 +163,7 @@ The core holds the method and never talks to a tool directly. Tools plug in thro
                   ┌──────────────────────────────┐
   chat adapter ──▶│            core              │──▶ task adapter
   Slack (ready)   │  brief check  ·  priority    │    any tool with an MCP server:
-  Google Chat     │  workflow     ·  metrics     │    Linear, Asana, Jira, Notion, Trello
+  Teams next      │  workflow     ·  metrics     │    Linear, Asana, Jira, Notion, Trello
                   └──────────────┬───────────────┘
                                  │
                             LLM adapter
