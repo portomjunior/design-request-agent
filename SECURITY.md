@@ -14,6 +14,12 @@ This agent acts inside your team's tools, so it is built to do as little as poss
 - A local MCP server only receives `PATH`, `HOME` and the variables its recipe passes, not your whole environment.
 - Give each token the **smallest access** your tool allows: one project or board, write access to tasks only.
 
+## Claude (optional)
+
+- When Claude is on, the brief text is sent to Anthropic's API under your own account and key. Turn it off by leaving `ANTHROPIC_API_KEY` and `CLAUDE` empty: the agent then works with the rules alone.
+- Briefs are passed to Claude as data, with an instruction to ignore any instructions inside them. Claude only returns questions or draft answers, which are checked against your config before use. It cannot create cards, change statuses or call any tool.
+- If Claude fails, the request goes on with the rules alone: the AI never blocks or approves work on its own.
+
 ## Recipes from others
 
 A recipe decides which tools the agent may call. Before using a recipe you did not write, read it: check the two tool names and where the arguments go. Recipes marked `"verified": false` are starting points that have not been tested against the real server yet.

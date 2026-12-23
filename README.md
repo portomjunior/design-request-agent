@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/portomjunior/design-request-agent/actions/workflows/test.yml/badge.svg)](https://github.com/portomjunior/design-request-agent/actions/workflows/test.yml) [![MIT License](https://img.shields.io/badge/license-MIT-black)](LICENSE)
 
-**Design requests arrive half-written. This agent stops them until the brief is complete, prioritizes them, and shows leadership what design delivers.**
+**Design requests arrive half-written. This agent stops them until the brief is complete, has Claude review them like a design lead, prioritizes them, and shows leadership what design delivers.**
 
 With this method, a design team cut its median request-to-done time from **5.8 to 2.7 days** ([case study](https://marcelo-porto.vercel.app/work/design-bot/)).
 
@@ -10,7 +10,7 @@ Three ways to ask design, all with the same rules:
 
 - **A form:** pick the type of request, answer only its questions. [Try it →](https://portomjunior.github.io/design-request-agent/)
 - **A conversation with Claude:** describe the need in your own words, Claude asks only what is missing. [Claude skill →](#write-the-brief-with-claude)
-- **Slack:** type `/design`. [Setup →](#run-it-in-slack)
+- **Slack:** type `/design`, or `/design` followed by your request in plain words and Claude drafts the brief. [Setup →](#run-it-in-slack)
 
 [![The brief form: pick a type of request, answer only the questions that matter for it, and see what is missing before work starts](docs/screenshot.png)](https://portomjunior.github.io/design-request-agent/)
 
@@ -23,10 +23,11 @@ In most companies, design requests arrive by DM, half-written, all "urgent". Mar
 The agent does what a good design lead does, every time and for every request:
 
 1. **Checks the brief, adapted to the request.** A video needs its length, format, script and the text on screen. A LinkedIn post needs the final copy and a publishing date. A deck needs the occasion, the key messages and the content. Each type of request asks for its own details, on top of the basics: goal, audience, deadline and references. If something is missing or vague ("asap", "tbd"), the agent asks the requester, in plain words. **No complete brief, no work started.**
-2. **Prioritizes it.** Priority = impact x urgency, so everyone can read why a request is P1.
-3. **Creates the card** in your task tool, and tells the team.
-4. **Keeps the requester updated** at every status change, without anyone asking "any news?".
-5. **Measures the work:** requests, delivery rate, median time from request to done, and how many incomplete briefs were stopped before anyone started.
+2. **Has Claude review it** (optional). Once the rules pass, Claude reads the brief like a design lead and asks at most 2 questions, only when something would block the designer: answers that contradict each other, a scope that does not fit the deadline. Most briefs go straight through.
+3. **Prioritizes it.** Priority = impact x urgency, so everyone can read why a request is P1.
+4. **Creates the card** in your task tool, and tells the team.
+5. **Keeps the requester updated** at every status change, without anyone asking "any news?".
+6. **Measures the work:** requests, delivery rate, median time from request to done, and how many incomplete briefs were stopped before anyone started.
 
 ## Results with this method
 
@@ -135,6 +136,7 @@ Everyone asks design with **`/design`**, in a native Slack form: pick the type, 
 | Command | Who | What it does |
 |---|---|---|
 | `/design` | everyone | opens the request form |
+| `/design I need a 15 second video for the launch...` | everyone | Claude drafts the brief from your words; you check it and complete what is missing (needs Claude) |
 | `/design list` | everyone | shows open requests |
 | `/design report` | everyone | requests, delivery rate, median time to done, briefs stopped |
 | `/design status REQ-1 in_progress` | design team | moves a request; the requester is told (`ready`, `in_progress`, `in_review`, `done`) |
@@ -157,6 +159,26 @@ npm run slack
 To send cards to your task tool, set `TASKS_RECIPE` in `.env` (for example `recipes/tasks/linear.json`). Without it, cards are kept in memory.
 
 **Good to know:** requests are kept in memory while the app runs, so a restart starts a new count. Saving them to a file or a database is next on the roadmap.
+
+## Claude in the loop
+
+Rules catch what is missing. Claude catches what does not fit. Turn it on with your own key and the agent gets two AI steps:
+
+- **Review like a design lead.** After the rules pass, Claude reads the brief once and asks at most 2 questions, only for real blockers. In Slack, the requester answers in a small form, and the answers go on the card.
+- **Draft from plain words.** `/design I need a 15 second vertical video for the savings launch on 10 March` becomes a pre-filled brief. Claude fills only what was said, never invents a date, a link or the copy, and the requester completes the rest.
+
+Turn it on:
+
+```bash
+ant auth login   # then set CLAUDE=on in .env; or set ANTHROPIC_API_KEY. ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+```
+
+Good to know:
+
+- **It never blocks a request by accident.** If Claude is unavailable or declines, the agent goes on with the rules alone and logs it.
+- **Model:** `claude-opus-5-6` by default, with automatic fallback if the model declines a request. Change it with `CLAUDE_MODEL`. Opus 5.6 needs 30-day data retention; under zero data retention, use `claude-opus-5-5`.
+- **Cost:** a review or a draft is a short request, usually a cent or two.
+- **Data:** the brief text is sent to Anthropic's API under your account. Briefs are treated as data, never as instructions.
 
 ## How it works: tool-agnostic by design
 
@@ -220,7 +242,7 @@ npm install github:portomjunior/design-request-agent
 
 ```js
 import { readFile } from "node:fs/promises";
-import { createAgent, createMemoryChat, connectMcp, createMcpTasks, createOfflineLLM } from "design-request-agent";
+import { createAgent, createMemoryChat, connectMcp, createMcpTasks, createClaudeLLM } from "design-request-agent";
 
 const config = JSON.parse(await readFile("config/brief.config.json", "utf8"));
 const recipe = JSON.parse(await readFile("recipes/tasks/linear.json", "utf8"));
@@ -228,7 +250,7 @@ const recipe = JSON.parse(await readFile("recipes/tasks/linear.json", "utf8"));
 const agent = createAgent({
   chat: createMemoryChat(),                                         // or createSlackChat, see src/slack-app.js
   tasks: createMcpTasks({ client: await connectMcp(recipe.server), recipe }),
-  llm: createOfflineLLM(),                                          // rules only; an AI review adapter is on the roadmap
+  llm: createClaudeLLM({ config }),                                // or createOfflineLLM() for rules only
   config,
 });
 
@@ -246,6 +268,7 @@ console.log(agent.metrics());
 - [x] Claude skill: write the brief by conversation
 - [x] MCP task connector with recipes (Linear, Asana, Jira, Notion, Trello)
 - [ ] Test the recipes on the real servers
+- [x] Claude in the loop: design-lead review and drafting from plain words
 - [x] Slack connector: `/design` form per type, inline checks, status and report commands
 - [ ] Save requests to a file or database, so a restart keeps the history
 - [ ] More chat connectors: Microsoft Teams, Telegram, WhatsApp Business

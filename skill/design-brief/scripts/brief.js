@@ -93,6 +93,6 @@ export function followUpMessage(result, { name } = {}) {
   return [
     `${hello} Before the design team starts, a few details are needed:`,
     ...lines,
-    "Reply with the answers and the request goes straight to the queue.",
+    "Answer these and the request goes straight to the queue.",
   ].join("\n");
 }

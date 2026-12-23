@@ -1,6 +1,6 @@
 {
   "name": "design-request-agent",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Open-source AI agent that checks design briefs, prioritizes requests and measures the impact of small design teams. Works with your own chat and task tools.",
   "type": "module",
   "main": "src/index.js",
@@ -20,6 +20,7 @@
   },
   "keywords": [
     "ai-agent",
+    "anthropic",
     "asana",
     "brief",
     "claude",
@@ -37,6 +38,7 @@
   "author": "Marcelo Porto Jr (https://marcelo-porto.vercel.app)",
   "license": "MIT",
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "@slack/bolt": "^5.2.1"
   }

@@ -13,9 +13,9 @@ const clock = () => new Date(`${today}T10:00:00Z`);
 function fakeSlack() {
   const posted = [];
   const opened = [];
-  const handlers = { command: {}, view: {} };
+  const handlers = { command: {}, view: {}, action: {} };
   const client = { chat: { postMessage: async (m) => posted.push(m) }, views: { open: async (v) => opened.push(v) } };
-  const app = { command: (n, h) => (handlers.command[n] = h), view: (n, h) => (handlers.view[n] = h), client };
+  const app = { command: (n, h) => (handlers.command[n] = h), view: (n, h) => (handlers.view[n] = h), action: (n, h) => (handlers.action[n] = h), client };
   return { app, client, posted, opened, handlers };
 }
 

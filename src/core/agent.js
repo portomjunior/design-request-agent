@@ -27,7 +27,9 @@ export function createAgent({ chat, tasks, llm, config, clock = () => new Date()
 
   async function evaluate(req) {
     const result = checkBrief(req.brief, config, { today: today() });
-    const extra = result.complete ? await llm.reviewBrief(req.brief) : [];
+    // The AI review runs once per request, after the rules pass: no endless back-and-forth.
+    const extra = result.complete && !req.aiReviewed ? await llm.reviewBrief(req.brief) : [];
+    req = { ...req, aiReviewed: req.aiReviewed || result.complete, aiQuestions: extra.length ? extra : req.aiQuestions };
     if (!result.complete || extra.length) {
       const questions = [
         ...result.missing,
@@ -98,6 +100,7 @@ function describe(brief, priority, config) {
   for (const f of fieldsFor(brief.type, config)) {
     if (brief[f.key]) lines.push(`${f.label}: ${brief[f.key]}`);
   }
+  if (brief.clarifications) lines.push(`Clarifications: ${brief.clarifications}`);
   lines.push(`Priority: ${priority.level} (${priority.reasons.join(", ")})`);
   return lines.filter(Boolean).join("\n");
 }

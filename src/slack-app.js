@@ -9,6 +9,7 @@ import { createAgent } from "./core/agent.js";
 import { createMemoryTasks, createOfflineLLM } from "./adapters/memory.js";
 import { createSlackChat, registerSlack } from "./adapters/slack.js";
 import { connectMcp, createMcpTasks } from "./adapters/mcp-tasks.js";
+import { createClaudeLLM } from "./adapters/claude.js";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
 const need = (name) => {
@@ -31,15 +32,20 @@ if (process.env.TASKS_RECIPE) {
   console.log("No TASKS_RECIPE set: cards are kept in memory. Set it to send them to your task tool.");
 }
 
+// Claude is on when a key is set (or CLAUDE=on with an `ant auth login` profile).
+const claudeOn = Boolean(process.env.ANTHROPIC_API_KEY) || process.env.CLAUDE === "on";
+const llm = claudeOn ? createClaudeLLM({ config, model: process.env.CLAUDE_MODEL || undefined }) : createOfflineLLM();
+console.log(claudeOn ? "Claude reviews briefs and drafts them from free text." : "Claude is off: briefs are checked with the rules only. Set ANTHROPIC_API_KEY to turn it on.");
+
 const agent = createAgent({
   chat: createSlackChat({ client: app.client }),
   tasks,
-  llm: createOfflineLLM(),
+  llm,
   config,
   teamChannel: need("SLACK_TEAM_CHANNEL"),
 });
 const designTeam = (process.env.DESIGN_TEAM ?? "").split(",").map((s) => s.trim()).filter(Boolean);
-registerSlack(app, { agent, config, designTeam });
+registerSlack(app, { agent, config, llm, designTeam });
 
 await app.start();
 console.log("Design request agent is running in Slack. Type /design in any channel.");
