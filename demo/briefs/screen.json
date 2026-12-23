@@ -1,0 +1,13 @@
+{
+  "type": "screen",
+  "title": "Savings deposit screen",
+  "goal": "Let customers move money into savings in under 30 seconds to grow deposits.",
+  "audience": "app users",
+  "deadline": "2027-03-15",
+  "references": "https://figma.com/file/current-wallet",
+  "platform": "all",
+  "userStory": "A customer opens Savings, enters an amount, sees the yearly rate and confirms the deposit with Face ID.",
+  "currentState": "new",
+  "constraints": "rates come from the backend and can change daily",
+  "impact": "customers"
+}

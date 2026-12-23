@@ -1,7 +1,7 @@
 {
   "type": "video",
-  "title": "Checkout launch video",
+  "title": "Launch video",
   "goal": "asap",
   "audience": "customers",
-  "ratio": "16:9"
+  "ratio": "square"
 }

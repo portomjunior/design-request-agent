@@ -1,0 +1,16 @@
+{
+  "type": "social-post",
+  "title": "Savings launch post",
+  "goal": "Announce the new savings feature to drive sign-ups from existing followers.",
+  "audience": "customers and prospects on LinkedIn",
+  "deadline": "2027-03-08",
+  "references": "https://brand.example.com/kit and https://linkedin.com/posts/example-we-like",
+  "channel": "LinkedIn",
+  "postFormat": "carousel",
+  "finalCopy": "Your money, working while you sleep. Meet Savings: up to 4% a year, withdraw anytime. Swipe to see how it works.",
+  "publishDate": "2027-03-10",
+  "cta": "visit the savings page",
+  "successMetric": "2% click-through to the savings page",
+  "approver": "Head of Marketing",
+  "impact": "customers"
+}

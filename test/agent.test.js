@@ -17,6 +17,8 @@ const brief = {
   type: "screen",
   platform: "iOS",
   userStory: "A new user opens the app and understands it in one screen before signing up.",
+  currentState: "new",
+  constraints: "none",
   title: "New onboarding screen",
   goal: "Half of new users leave on the first screen of the app.",
   audience: "new users",
@@ -31,7 +33,7 @@ test("an incomplete brief is stopped and no card is created", async () => {
   assert.equal(r.status, "needs_info");
   assert.equal(tasks.cards.size, 0);
   assert.equal(chat.messages[0].to, "@ana");
-  assert.match(chat.messages[0].text, /Goal \(missing\)/);
+  assert.match(chat.messages[0].text, /Business goal \(missing\)/);
 });
 
 test("answering the questions creates a prioritized card and tells the team", async () => {

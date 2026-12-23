@@ -1,0 +1,13 @@
+{
+  "type": "image",
+  "title": "Savings email banner",
+  "goal": "Bring existing customers from the newsletter to the savings page.",
+  "audience": "newsletter subscribers",
+  "deadline": "2027-03-09",
+  "references": "https://brand.example.com/kit",
+  "usage": "email newsletter header",
+  "size": "1200x400 px",
+  "finalCopy": "Meet Savings",
+  "deliveryFormat": "PNG and source file",
+  "impact": "customers"
+}

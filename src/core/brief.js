@@ -32,7 +32,8 @@ export function checkField(value, field, config, today) {
   if (field.type === "choice") {
     return field.options.some((o) => o.toLowerCase() === text.toLowerCase()) ? null : "not one of the options";
   }
-  if (field.minWords && words(text).length < field.minWords) return "too short";
+  // A link to a doc is a full answer: "the copy is in this doc" is what teams usually send.
+  if (field.minWords && !URL_RE.test(text) && words(text).length < field.minWords) return "too short";
   return null;
 }
 

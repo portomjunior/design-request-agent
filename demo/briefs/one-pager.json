@@ -1,0 +1,13 @@
+{
+  "type": "one-pager",
+  "title": "Savings partner one-pager",
+  "goal": "Help sales explain the savings product to partner banks and book follow-up calls.",
+  "audience": "partner banks",
+  "deadline": "2027-03-12",
+  "references": "https://brand.example.com/kit",
+  "format": "PDF",
+  "keyMessages": "White-label savings in weeks, with no new code on the bank side.",
+  "content": "https://docs.example.com/one-pager-copy",
+  "cta": "book a demo call",
+  "impact": "revenue"
+}

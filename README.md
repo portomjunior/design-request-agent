@@ -12,7 +12,7 @@ In most companies, design requests arrive by DM, half-written, all "urgent". Mar
 
 The agent does what a good design lead does, every time and for every request:
 
-1. **Checks the brief, adapted to the request.** A video needs a duration, a format and a channel. A deck needs the occasion and the content. Each type of request asks for its own details, on top of the basics: goal, audience, deadline and references. If something is missing or vague ("asap", "tbd"), the agent asks the requester, in plain words. **No complete brief, no work started.**
+1. **Checks the brief, adapted to the request.** A video needs its length, format, script and the text on screen. A LinkedIn post needs the final copy and a publishing date. A deck needs the occasion, the key messages and the content. Each type of request asks for its own details, on top of the basics: goal, audience, deadline and references. If something is missing or vague ("asap", "tbd"), the agent asks the requester, in plain words. **No complete brief, no work started.**
 2. **Prioritizes it.** Priority = impact x urgency, so everyone can read why a request is P1.
 3. **Creates the card** in your task tool, and tells the team.
 4. **Keeps the requester updated** at every status change, without anyone asking "any news?".
@@ -72,25 +72,26 @@ See the cards go to a task board through MCP, still with no account:
 npm run demo:mcp
 ```
 
-Check one of your own briefs:
-
-```bash
-npm run check -- demo/example-brief.json
-```
-
 ## Request types
 
-Each type asks for its own details, on top of the common fields (title, goal, audience, deadline, references):
+Anyone in the company can ask: marketing for a video or a LinkedIn post, sales for a one-pager, the CEO for a board deck. Each type asks for its own details, on top of the common fields: title, business goal, audience, deadline, and references or files to use.
 
 | Type | Extra details asked |
 |---|---|
-| `screen` · Product screen or flow | platform, user story |
-| `landing-page` · Landing page | main action, copy |
-| `deck` · Presentation deck | occasion, length, content |
-| `one-pager` · One-pager | format, content |
-| `video` · Video or motion | duration, format (9:16, 1:1, 16:9), channel, script |
-| `image` · Image or social post | channel, size, text on the image |
-| `other` · Something else | details |
+| `social-post` · Social media post | channel, post format (image, carousel, video, document), final copy, publishing date, call to action |
+| `video` · Video or motion | type of video, duration in seconds, format (9:16, 1:1, 4:5, 16:9), channel, script or storyboard, text on screen, sound, files to deliver |
+| `deck` · Presentation deck | occasion, 3 key messages, length, final copy and data, presenter, tool (Slides, PowerPoint, Keynote, Figma) |
+| `one-pager` · One-pager | print or PDF, key messages, final copy, call to action |
+| `image` · Image or banner | where it is used, size, text on the image, files to deliver |
+| `screen` · Product screen or flow | platform, user story, current version, constraints |
+| `landing-page` · Landing page | main action, final copy, traffic source, page address |
+| `other` · Something else | detailed description |
+
+Design starts from **approved copy**: for posts, decks, videos and pages, the brief asks for the final text, or a link to it.
+
+- **See a complete brief for each type** in [`demo/briefs/`](demo/briefs/).
+- **Get a blank brief with every question:** `npm run template -- video`
+- **Check a brief:** `npm run check -- demo/briefs/incomplete.json`
 
 Everything lives in [`config/brief.config.json`](config/brief.config.json): the types, their fields, the question asked for each, the words that count as vague and the priority weights. Each team can add or change types without touching code.
 
@@ -170,7 +171,7 @@ console.log(agent.metrics());
 ## Roadmap
 
 - [x] Core: brief check, priority, workflow, metrics
-- [x] Request types with their own brief fields
+- [x] Request types with their own brief fields (8 types, an example brief for each)
 - [x] Demo and brief checker, no account needed
 - [x] MCP task connector with recipes (Linear, Asana, Jira, Notion, Trello)
 - [ ] Test the recipes on the real servers

@@ -1,0 +1,18 @@
+{
+  "type": "video",
+  "title": "Savings launch teaser",
+  "goal": "Create curiosity before launch day so customers turn on notifications.",
+  "audience": "existing customers",
+  "deadline": "2027-03-05",
+  "references": "https://brand.example.com/motion-guidelines",
+  "videoType": "teaser",
+  "duration": "15 seconds",
+  "ratio": "9:16",
+  "channel": "Instagram Reels and TikTok",
+  "script": "https://docs.example.com/teaser-script",
+  "finalCopy": "Something new is coming. 10 March.",
+  "audio": "music, no voice-over, subtitles",
+  "deliveryFormat": "MP4 plus a cover image",
+  "approver": "Head of Marketing",
+  "impact": "customers"
+}

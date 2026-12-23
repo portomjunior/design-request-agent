@@ -13,7 +13,8 @@
     "demo:mcp": "node demo/mcp.js",
     "check": "node demo/check.js",
     "mcp:tools": "node scripts/mcp-tools.js",
-    "test": "node --test"
+    "test": "node --test",
+    "template": "node scripts/template.js"
   },
   "keywords": [
     "ai-agent",

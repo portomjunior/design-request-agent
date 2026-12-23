@@ -1,0 +1,16 @@
+{
+  "type": "deck",
+  "title": "Q1 board deck",
+  "goal": "Get board approval for the 2027 product roadmap and its budget.",
+  "audience": "board members and investors",
+  "deadline": "2027-03-01",
+  "references": "https://drive.example.com/q4-board-deck",
+  "occasion": "quarterly board meeting",
+  "keyMessages": "We grew 40% in Q4, savings is our next growth engine, and we need budget for two hires.",
+  "slides": "about 15 slides, 20 minutes",
+  "content": "https://docs.example.com/q1-board-outline",
+  "presenter": "the CEO presents it and sends the PDF afterwards",
+  "deckFormat": "Google Slides",
+  "approver": "CEO",
+  "impact": "revenue"
+}

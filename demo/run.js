@@ -33,15 +33,17 @@ await agent.answer(r1.id, {
   references: "https://figma.com/file/current-onboarding",
   impact: "customers",
   userStory: "A new user opens the app, understands what it does in one screen and taps to create an account.",
+  currentState: "https://figma.com/file/current-onboarding",
+  constraints: "none",
   successMetric: "More sign-ups from the first screen",
 });
 
 // 3. The next two weeks: new requests arrive while the team works.
 //    Every status change reaches the requester, without anyone asking "any news?".
 const timeline = [
-  ["2027-01-04T14:00:00Z", "submit", "@leo", { type: "landing-page", title: "Pricing page refresh", goal: "Visitors do not see the difference between plans, so they leave the pricing page.", audience: "website visitors", deadline: "2027-01-13", references: "https://example.com/pricing", cta: "start free trial", copy: "Marketing writes it, draft in the shared doc", impact: "revenue" }],
+  ["2027-01-04T14:00:00Z", "submit", "@leo", { type: "landing-page", title: "Pricing page refresh", goal: "Visitors do not see the difference between plans, so they leave the pricing page.", audience: "website visitors", deadline: "2027-01-13", references: "https://example.com/pricing", cta: "start free trial", finalCopy: "https://docs.example.com/pricing-copy", trafficSource: "search and the newsletter", url: "example.com/pricing", impact: "revenue" }],
   ["2027-01-05T09:00:00Z", "move", "REQ-1", "in_progress"],
-  ["2027-01-05T10:00:00Z", "submit", "@mia", { type: "video", title: "Product launch teaser", goal: "Announce the new savings feature to existing customers before the launch day.", audience: "customers", deadline: "2027-01-22", references: "https://brand.example.com/kit", duration: "15 s", ratio: "9:16", channel: "Instagram", script: "to write", impact: "customers" }],
+  ["2027-01-05T10:00:00Z", "submit", "@mia", { type: "video", title: "Product launch teaser", goal: "Announce the new savings feature to existing customers before the launch day.", audience: "customers", deadline: "2027-01-22", references: "https://brand.example.com/kit", videoType: "teaser", duration: "15 seconds", ratio: "9:16", channel: "Instagram Reels", script: "to write", finalCopy: "Something new is coming. 22 January.", audio: "music and subtitles", deliveryFormat: "MP4 plus a cover image", impact: "customers" }],
   ["2027-01-06T11:00:00Z", "submit", "@sam", { type: "deck", title: "Board deck", goal: "tbd", audience: "investors", occasion: "board meeting" }],
   ["2027-01-06T15:00:00Z", "move", "REQ-1", "in_review"],
   ["2027-01-07T11:00:00Z", "move", "REQ-1", "done"],

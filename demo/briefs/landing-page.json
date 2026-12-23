@@ -1,0 +1,13 @@
+{
+  "type": "landing-page",
+  "title": "Savings landing page",
+  "goal": "Turn visitors from the launch campaign into savings sign-ups.",
+  "audience": "prospects from ads",
+  "deadline": "2027-03-07",
+  "references": "https://example.com/current-home",
+  "cta": "open a savings account",
+  "finalCopy": "https://docs.example.com/landing-copy",
+  "trafficSource": "paid social ads and the newsletter",
+  "url": "example.com/savings",
+  "impact": "revenue"
+}

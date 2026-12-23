@@ -38,6 +38,8 @@ const r = await agent.submit({
   audience: "new users",
   platform: "iOS",
   userStory: "A new user opens the app, understands what it does in one screen and taps to create an account.",
+  currentState: "new",
+  constraints: "none",
   deadline: in3days,
   references: "https://figma.com/file/current-onboarding",
   impact: "customers",

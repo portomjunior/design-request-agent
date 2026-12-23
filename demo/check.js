@@ -1,5 +1,6 @@
 // Check your own brief from a JSON file, without any account:
 //   npm run check -- my-brief.json
+// Examples of complete briefs, one per type, are in demo/briefs/.
 
 import { readFile } from "node:fs/promises";
 import { checkBrief, followUpMessage, prioritize } from "../src/index.js";
