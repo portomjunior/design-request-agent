@@ -1,0 +1,17 @@
+{
+  "fields": [
+    { "key": "title", "label": "Title", "question": "What should we call this request?", "minWords": 2 },
+    { "key": "goal", "label": "Goal", "question": "What problem should this design solve, and for whom?", "minWords": 6 },
+    { "key": "audience", "label": "Audience", "question": "Who will use or see this: customers, partners, the internal team?", "minWords": 1 },
+    { "key": "deliverable", "label": "Deliverable", "question": "What do you need exactly: a screen, a flow, a deck, a landing page?", "minWords": 2 },
+    { "key": "deadline", "label": "Deadline", "question": "When do you need it? Please give a date (YYYY-MM-DD).", "type": "date" },
+    { "key": "references", "label": "References", "question": "Can you share links: current screens, Figma, docs or examples?", "type": "links" },
+    { "key": "successMetric", "label": "Success metric", "question": "How will we know it worked?", "minWords": 3, "optional": true }
+  ],
+  "vagueWords": ["asap", "tbd", "?", "soon", "something", "whatever", "idk", "n/a", "-", "later", "same as before"],
+  "priority": {
+    "impact": { "revenue": 3, "customers": 2, "internal": 1 },
+    "urgentWithinDays": 3,
+    "soonWithinDays": 10
+  }
+}

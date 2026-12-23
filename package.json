@@ -1,0 +1,17 @@
+{
+  "name": "design-request-agent",
+  "version": "0.1.0",
+  "description": "Open-source AI agent that checks design briefs, prioritizes requests and measures the impact of small design teams. Works with your own chat and task tools.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "demo": "node demo/run.js",
+    "check": "node demo/check.js",
+    "test": "node --test"
+  },
+  "keywords": ["design-ops", "design-requests", "brief", "ai-agent", "claude", "slack", "trello", "linear"],
+  "author": "Marcelo Porto Jr (https://marcelo-porto.vercel.app)",
+  "license": "MIT"
+}
