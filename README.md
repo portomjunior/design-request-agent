@@ -1,10 +1,16 @@
 # design-request-agent
 
-**An open-source AI agent that checks design briefs, prioritizes requests and makes the work of small design teams visible.** It runs in Slack today, and plugs into any task tool with an MCP server.
+[![Tests](https://github.com/portomjunior/design-request-agent/actions/workflows/test.yml/badge.svg)](https://github.com/portomjunior/design-request-agent/actions/workflows/test.yml) [![MIT License](https://img.shields.io/badge/license-MIT-black)](LICENSE)
 
-Built for small design teams, solo designers and design founders: the people who get requests from everywhere and struggle to show leadership how much they deliver.
+**Design requests arrive half-written. This agent stops them until the brief is complete, prioritizes them, and shows leadership what design delivers.**
 
-**[Try the brief form →](https://portomjunior.github.io/design-request-agent/)** No install, no account.
+With this method, a design team cut its median request-to-done time from **5.8 to 2.7 days** ([case study](https://marcelo-porto.vercel.app/work/design-bot/)).
+
+Three ways to ask design, all with the same rules:
+
+- **A form:** pick the type of request, answer only its questions. [Try it →](https://portomjunior.github.io/design-request-agent/)
+- **A conversation with Claude:** describe the need in your own words, Claude asks only what is missing. [Claude skill →](#write-the-brief-with-claude)
+- **Slack:** type `/design`. [Setup →](#run-it-in-slack)
 
 [![The brief form: pick a type of request, answer only the questions that matter for it, and see what is missing before work starts](docs/screenshot.png)](https://portomjunior.github.io/design-request-agent/)
 
@@ -51,16 +57,13 @@ The demo plays two weeks of a small design team in under a second:
 Mon 4 Jan  Ana (Growth) asks for a product screen, in a hurry:
   bot → @ana
     Thanks @ana! Before the design team starts, a few details are needed:
-    - Goal (too vague): What problem should this design solve, and for whom?
-    - Deadline (missing): When do you need it? Please give a date (YYYY-MM-DD).
-    - References (missing): Can you share links: current version, docs, brand files or examples you like?
+    - Business goal (too vague): What business result should this help with, and for whom?
+    - Deadline (missing): When do you need the final version? Please give a date (YYYY-MM-DD).
     - User story (missing): Walk us through it: who does what, and what should happen?
-
+    ...
 Mon 4 Jan  Ana answers the questions:
   bot → @ana
     Your request "New onboarding screen" is in the queue as P1.
-  bot → #design-requests
-    New P1 request from @ana: "New onboarding screen" (impact: customers, due in 3 days)
 ...
 Two-week report
   Requests received ........ 4
@@ -209,6 +212,12 @@ Details in [SECURITY.md](SECURITY.md).
 
 ## Use it in code
 
+Install it from GitHub (it is not on npm yet):
+
+```bash
+npm install github:portomjunior/design-request-agent
+```
+
 ```js
 import { readFile } from "node:fs/promises";
 import { createAgent, createMemoryChat, connectMcp, createMcpTasks, createOfflineLLM } from "design-request-agent";
@@ -217,9 +226,9 @@ const config = JSON.parse(await readFile("config/brief.config.json", "utf8"));
 const recipe = JSON.parse(await readFile("recipes/tasks/linear.json", "utf8"));
 
 const agent = createAgent({
-  chat: createMemoryChat(),                                         // swap for a Slack or Teams adapter
+  chat: createMemoryChat(),                                         // or createSlackChat, see src/slack-app.js
   tasks: createMcpTasks({ client: await connectMcp(recipe.server), recipe }),
-  llm: createOfflineLLM(),                                          // swap for the Claude adapter
+  llm: createOfflineLLM(),                                          // rules only; an AI review adapter is on the roadmap
   config,
 });
 
